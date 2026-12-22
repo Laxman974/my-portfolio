@@ -13,7 +13,7 @@ class PortfolioModel {
     // ------------------------------------------------------------------------
     this.socialLinks = {
       github: "https://github.com/Laxman974",
-      linkedin: "" // <-- Editable placeholder: add your real LinkedIn URL here
+      linkedin: "https://www.linkedin.com/in/prajapati-laxman-8945352b8/" // <-- Editable placeholder: add your real LinkedIn URL here
     };
 
     // ------------------------------------------------------------------------
