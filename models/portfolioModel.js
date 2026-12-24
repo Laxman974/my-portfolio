@@ -23,7 +23,12 @@ class PortfolioModel {
       fullName: "Laxman  Prajapati",
       shortName: "Laxman",
       initials: "LP",
-      role: "IMCA Student and Aspiring Software Developer",
+      role: "Data Analyst",
+      // Rotating titles shown one after another in the Home section typing animation
+      roles: [
+        "Data Analyst",
+        "Frontend Developer"
+      ],
       course: "Integrated MCA (IMCA)",
       university: "Sardar Vallabhbhai Global University, Ahmedabad",
       location: "Ahmedabad, Gujarat, India",

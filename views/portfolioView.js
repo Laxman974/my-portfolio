@@ -195,7 +195,9 @@ class PortfolioView {
 
           <p class="hero-greeting">Hello, I'm</p>
           <h1 class="hero-title">${this.escapeHtml(profile.fullName)}</h1>
-          <p class="hero-role">${this.escapeHtml(profile.role)}</p>
+          <p class="hero-role">
+            <span id="typing-role">${this.escapeHtml(profile.role)}</span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
           <p class="hero-summary">${this.escapeHtml(profile.intro)}</p>
 
           <!-- Action Buttons: View Resume, Download Resume & Contact Me -->

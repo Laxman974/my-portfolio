@@ -440,6 +440,28 @@ textarea:focus-visible {
   font-weight: 600;
   color: var(--accent);
   margin-bottom: 1.1rem;
+  min-height: 1.65em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 3px;
+  background-color: var(--accent);
+  vertical-align: text-bottom;
+  animation: cursor-blink 0.8s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .hero-summary {

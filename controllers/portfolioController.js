@@ -62,6 +62,7 @@ class PortfolioController {
     this.bindScrollEffects();
     this.bindBackToTop();
     this.setupRevealAnimations();
+    this.startRoleTyping(profile.roles);
   }
 
   // Shows clean "LP" initials if images/profile.jpg cannot be loaded
@@ -308,5 +309,56 @@ class PortfolioController {
     );
 
     elements.forEach((el) => observer.observe(el));
+  }
+
+  // Smooth typing / deleting animation for the hero role titles
+  startRoleTyping(roles) {
+    const roleElement = document.getElementById("typing-role");
+    if (!roleElement || !Array.isArray(roles) || roles.length === 0) return;
+
+    // Respect users who prefer reduced motion
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      roleElement.textContent = roles[0];
+      return;
+    }
+
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let isDeleting = true;
+
+    const typeStep = () => {
+      const currentText = roles[roleIndex];
+
+      if (isDeleting) {
+        charIndex--;
+        roleElement.textContent = currentText.substring(0, charIndex);
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(typeStep, 350); // Pause briefly before typing next title
+          return;
+        }
+
+        setTimeout(typeStep, 45); // Deleting speed
+      } else {
+        charIndex++;
+        roleElement.textContent = currentText.substring(0, charIndex);
+
+        if (charIndex === currentText.length) {
+          isDeleting = true;
+          setTimeout(typeStep, 1800); // Hold full title so it is easy to read
+          return;
+        }
+
+        setTimeout(typeStep, 75); // Typing speed
+      }
+    };
+
+    // Wait briefly on initial page load before erasing the first title
+    setTimeout(typeStep, 1800);
   }
 }
